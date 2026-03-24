@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Greenify - Sustainable Action Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="dark-mode">
+    <div class="app-container">
+        <nav class="sidebar">
+            <div class="logo">
+                <i data-lucide="leaf" class="text-emerald"></i>
+                <span>Greenify</span>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-target="dashboard"><i data-lucide="layout-dashboard"></i> <span>Dashboard</span>
+                </li>
+                <li data-target="tasks"><i data-lucide="check-square"></i> <span>Tasks</span></li>
+                <li data-target="quiz"><i data-lucide="help-circle"></i> <span>Quiz</span></li>
+                <li data-target="rewards"><i data-lucide="gift"></i> <span>Rewards</span></li>
+                <li data-target="history"><i data-lucide="history"></i> <span>History</span></li>
+                <li data-target="leaderboard"><i data-lucide="bar-chart-2"></i> <span>Leaderboard</span></li>
+                <li data-target="calendar"><i data-lucide="calendar"></i> <span>Calendar</span></li>
+                <li data-target="requests"><i data-lucide="message-square"></i> <span>Requests</span></li>
+            </ul>
+            <div class="user-preview">
+                <div class="avatar">U</div>
+                <div class="user-info">
+                    <h4>Eco Warrior</h4>
+                    <p>Level <span id="user-level">1</span></p>
+                </div>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <header class="topbar">
+                <h2>Dashboard</h2>
+                <div class="top-stats">
+                    <div class="points-badge">
+                        <i data-lucide="star"></i>
+                        <span id="total-points">0</span> pts
+                    </div>
+                    <button class="theme-toggle" id="theme-toggle" title="Toggle Theme">
+                        <i data-lucide="sun"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="pages-wrapper">
+                <!-- Dashboard -->
+                <section id="dashboard" class="page active fade-in">
+                    <div class="bento-grid">
+                        <div class="bento-card progress-card col-span-2">
+                            <h3>Daily Progress</h3>
+                            <p>Cap daily points at 100.</p>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" id="daily-progress" style="width: 0%;"></div>
+                            </div>
+                            <p class="progress-text"><span id="daily-points">0</span> / 100 pts earned today</p>
+                        </div>
+                        <div class="bento-card badges-card">
+                            <h3>Milestone Badges</h3>
+                            <div class="badges-list" id="badges-list">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="quick-tasks">
+                        <h3>Recommended Tasks</h3>
+                        <div class="cards-grid minimal-tasks" id="dashboard-tasks">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tasks -->
+                <section id="tasks" class="page">
+                    <p class="page-subtitle">Complete eco-friendly actions to earn points. Submit proof to verify!</p>
+                    <div class="cards-grid" id="tasks-grid">
+                        <!-- Populated via script.js -->
+                    </div>
+                </section>
+
+                <!-- Quiz -->
+                <section id="quiz" class="page">
+                    <div class="quiz-container glow-card">
+                        <div id="quiz-intro">
+                            <h3>Ecosystem Knowledge Quiz</h3>
+                            <p>Test your knowledge and earn up to 50 points per day!</p>
+                            <button class="btn btn-primary" id="start-quiz-btn">Start Quiz</button>
+                        </div>
+                        <div id="quiz-area" style="display: none;">
+                            <div class="quiz-header">
+                                <h4 id="question-text">Question 1/5</h4>
+                            </div>
+                            <div class="options-grid" id="quiz-options">
+                                <!-- Options populated by JS -->
+                            </div>
+                            <div id="quiz-feedback" class="feedback-msg"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Rewards -->
+                <section id="rewards" class="page">
+                    <div class="balance-banner">
+                        <h3>Your Balance: <span class="highlight-text" id="rewards-balance">0 Points</span></h3>
+                    </div>
+                    <div class="cards-grid rewards-grid" id="rewards-grid">
+                        <!-- Populated via script.js -->
+                    </div>
+                </section>
+
+                <!-- History -->
+                <section id="history" class="page">
+                    <div class="timeline" id="history-timeline">
+                        <!-- Populated via script.js -->
+                    </div>
+                </section>
+
+                <!-- Leaderboard -->
+                <section id="leaderboard" class="page">
+                    <div class="leaderboard-table glow-card">
+                        <div class="table-header">
+                            <span>Rank</span>
+                            <span>Warrior</span>
+                            <span>Points</span>
+                        </div>
+                        <div class="table-body" id="leaderboard-list">
+                            <!-- Populated via script.js -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Calendar -->
+                <section id="calendar" class="page">
+                    <p class="page-subtitle">Key environmental dates and upcoming challenges</p>
+                    <div class="calendar-list" id="calendar-list">
+                        <!-- Populated via script.js -->
+                    </div>
+                </section>
+
+                <!-- Requests -->
+                <section id="requests" class="page">
+                    <div class="request-form glow-card">
+                        <h3>Suggest a Task</h3>
+                        <p>Know a great way to help the environment? Suggest a new task here!</p>
+                        <form id="task-request-form">
+                            <div class="form-group">
+                                <label for="req-title">Task Title</label>
+                                <input type="text" id="req-title" placeholder="e.g. Community Composting" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="req-desc">Description</label>
+                                <textarea id="req-desc" rows="4" placeholder="How does this help?" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Submit Suggestion</button>
+                        </form>
+                        <div id="request-success" class="success-msg" style="display: none;">Thank you! Your request
+                            will be
+                            reviewed.</div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for submitting proof -->
+    <div id="proof-modal" class="modal-overlay">
+        <div class="modal-content bento-card">
+            <div class="modal-header">
+                <h3 id="modal-title">Submit Proof</h3>
+                <button class="close-modal" id="close-modal"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <p>Please upload a photo of your completed task (<span id="modal-task-name"></span>).</p>
+                <div class="upload-area" id="upload-area">
+                    <i data-lucide="upload-cloud"></i>
+                    <p>Drag and drop or click to upload photo</p>
+                    <input type="file" id="proof-file" accept="image/*" style="display: none;">
+                </div>
+                <div id="upload-preview" class="upload-preview" style="display: none;">
+                    <img src="" alt="preview" id="preview-img">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancel-proof">Cancel</button>
+                <button class="btn btn-primary" id="submit-proof-btn" disabled>Submit & Earn Points</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Greenify - Sustainable Action Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+:root {
+    --bg-color: #f0fdf2;
+    --surface-1: #ffffff;
+    --surface-2: #f1f5f9;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --accent-color: #10b981;
+    --accent-hover: #059669;
+    --border-color: #e2e8f0;
+    --radius: 12px;
+    --shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+    --glass-bg: rgba(255, 255, 255, 0.85);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #dcfce7 0%, #e0f2fe 100%);
+    color: var(--text-primary);
+    display: flex;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4 {
+    color: var(--text-primary);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+p {
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 1rem;
+}
+
+a {
+    color: var(--accent-color);
+    text-decoration: none;
+}
+
+/* Layout Grid */
+.app-container {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 260px;
+    background: var(--surface-1);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 2.5rem;
+}
+
+.text-emerald {
+    color: var(--accent-color);
+}
+
+.nav-links {
+    list-style: none;
+    flex-grow: 1;
+}
+
+.nav-links li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: all 0.2s ease;
+}
+
+.nav-links li:hover,
+.nav-links li.active {
+    background: var(--surface-2);
+    color: var(--text-primary);
+}
+
+.nav-links li.active {
+    border-left: 4px solid var(--accent-color);
+    padding-left: 12px;
+}
+
+.user-preview {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-color), #3fb950);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.user-info h4 {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.user-info p {
+    margin: 0;
+    font-size: 0.8rem;
+}
+
+/* Main Content */
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    position: relative;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(10px);
+    background: var(--glass-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.topbar h2 {
+    margin: 0;
+}
+
+.top-stats {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.points-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(46, 160, 67, 0.15);
+    padding: 8px 16px;
+    border-radius: 20px;
+    color: var(--accent-color);
+    font-weight: 600;
+    border: 1px solid rgba(46, 160, 67, 0.3);
+}
+
+/* Page routing */
+.pages-wrapper {
+    padding: 2.5rem;
+    flex-grow: 1;
+    position: relative;
+}
+
+.page {
+    display: none;
+    margin-top: -100px;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.page.active {
+    display: block;
+    margin-top: 0;
+    opacity: 1;
+}
+
+.page-subtitle {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+/* Cards & Layout */
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.bento-card {
+    background: var(--surface-1);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.bento-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.col-span-2 {
+    grid-column: span 2;
+}
+
+/* Progress Bar */
+.progress-bar-container {
+    width: 100%;
+    height: 12px;
+    background: var(--surface-2);
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 1rem 0;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-color), #56d364);
+    transition: width 0.5s ease-out;
+}
+
+.progress-text {
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* Badges */
+.badges-list {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--surface-2);
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    gap: 8px;
+    text-align: center;
+}
+
+.badge-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(46, 160, 67, 0.1);
+    color: var(--accent-color);
+}
+
+/* Generic Grid Cards */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.task-card {
+    background: var(--surface-1);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.task-img-wrapper {
+    height: 160px;
+    overflow: hidden;
+}
+
+.task-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.task-card:hover .task-img-wrapper img {
+    transform: scale(1.05);
+}
+
+.task-content {
+    padding: 1.5rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    align-items: center;
+}
+
+.task-points {
+    font-weight: 600;
+    color: var(--accent-color);
+    font-size: 0.9rem;
+}
+
+.btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.btn-primary {
+    background: var(--accent-color);
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--accent-hover);
+}
+
+.btn-primary:disabled {
+    background: var(--surface-2);
+    color: var(--text-secondary);
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background: var(--surface-2);
+    color: var(--text-primary);
+}
+
+/* Timeline History */
+.timeline {
+    border-left: 2px solid var(--border-color);
+    margin-left: 1rem;
+    padding-left: 2rem;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.35rem;
+    top: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    border: 3px solid var(--bg-color);
+}
+
+.t-date {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.t-title {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0.2rem 0;
+}
+
+.t-points {
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+/* Leaderboard Table */
+.glow-card {
+    background: var(--surface-1);
+    border: 1px solid var(--border-color);
+    padding: 1.5rem;
+    border-radius: var(--radius);
+}
+
+.table-header {
+    display: grid;
+    grid-template-columns: 80px 1fr 100px;
+    padding: 1rem;
+    font-weight: bold;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.table-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 100px;
+    padding: 1rem;
+    border-bottom: 1px solid var(--surface-2);
+    align-items: center;
+}
+
+.table-row:last-child {
+    border: none;
+}
+
+.rank-1 {
+    color: #f1c40f;
+    font-weight: bold;
+}
+
+.rank-2 {
+    color: #bdc3c7;
+    font-weight: bold;
+}
+
+.rank-3 {
+    color: #cd7f32;
+    font-weight: bold;
+}
+
+/* Calendar */
+.calendar-list {
+    display: grid;
+    gap: 1rem;
+}
+
+.calendar-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    background: var(--surface-1);
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+}
+
+.cal-date {
+    min-width: 80px;
+    text-align: center;
+    font-weight: bold;
+    color: var(--accent-color);
+    font-size: 1.2rem;
+}
+
+/* Form */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--surface-2);
+    color: var(--text-primary);
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+/* Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal-content {
+    width: 90%;
+    max-width: 500px;
+    background: var(--surface-1);
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.upload-area {
+    border: 2px dashed var(--border-color);
+    border-radius: var(--radius);
+    padding: 3rem 1rem;
+    text-align: center;
+    color: var(--text-secondary);
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: all 0.2s;
+}
+
+.upload-area:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+}
+
+.upload-preview {
+    margin-top: 1rem;
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.upload-preview img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.modal-footer {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+
+/* Toasts */
+.toast-container {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.toast {
+    background: var(--surface-1);
+    border-left: 4px solid var(--accent-color);
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    color: var(--text-primary);
+    animation: slideIn 0.3s forwards;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Quiz Styles */
+.options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 1.5rem 0;
+}
+
+.option-btn {
+    background: var(--surface-2);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 12px;
+    border-radius: 8px;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.option-btn:hover {
+    border-color: var(--accent-color);
+}
+
+.option-btn.correct {
+    background: rgba(46, 160, 67, 0.2);
+    border-color: var(--accent-color);
+}
+
+.option-btn.wrong {
+    background: rgba(248, 81, 73, 0.2);
+    border-color: #f85149;
+}
+
+/* Responsive */
+@media(max-width: 768px) {
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding: 1rem;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .logo {
+        margin-bottom: 0;
+        margin-right: auto;
+    }
+
+    .nav-links {
+        display: flex;
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 8px;
+        width: 100%;
+        padding: 10px 0;
+    }
+
+    .nav-links li span {
+        display: none;
+    }
+
+    /* icon only on mobile */
+    .bento-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .col-span-2 {
+        grid-column: span 1;
+    }
+
+    .user-preview {
+        border: none;
+        padding: 0;
+        margin: 0;
+        margin-left: auto;
+    }
+
+    .user-info {
+        display: none;
+    }
+}
+    </style>
+</head>
+
+<body>
+    <div class="app-container">
+        <nav class="sidebar">
+            <div class="logo">
+                <i data-lucide="leaf" class="text-emerald"></i>
+                <span>Greenify</span>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-target="dashboard"><i data-lucide="layout-dashboard"></i> <span>Dashboard</span>
+                </li>
+                <li data-target="tasks"><i data-lucide="check-square"></i> <span>Tasks</span></li>
+                <li data-target="quiz"><i data-lucide="help-circle"></i> <span>Quiz</span></li>
+                <li data-target="rewards"><i data-lucide="gift"></i> <span>Rewards</span></li>
+                <li data-target="history"><i data-lucide="history"></i> <span>History</span></li>
+                <li data-target="leaderboard"><i data-lucide="bar-chart-2"></i> <span>Leaderboard</span></li>
+                <li data-target="calendar"><i data-lucide="calendar"></i> <span>Calendar</span></li>
+                <li data-target="requests"><i data-lucide="message-square"></i> <span>Requests</span></li>
+            </ul>
+            <div class="user-preview">
+                <div class="avatar">U</div>
+                <div class="user-info">
+                    <h4>Eco Warrior</h4>
+                    <p>Level <span id="user-level">1</span></p>
+                </div>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <header class="topbar">
+                <h2>Dashboard</h2>
+                <div class="top-stats">
+                    <div class="points-badge">
+                        <i data-lucide="star"></i>
+                        <span id="total-points">0</span> pts
+                    </div>
+                    <button class="theme-toggle" id="theme-toggle" title="Toggle Theme">
+                        <i data-lucide="sun"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="pages-wrapper">
+                <!-- Dashboard -->
+                <section id="dashboard" class="page active fade-in">
+                    <div class="bento-grid">
+                        <div class="bento-card progress-card col-span-2">
+                            <h3>Daily Progress</h3>
+                            <p>Cap daily points at 100.</p>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" id="daily-progress" style="width: 0%;"></div>
+                            </div>
+                            <p class="progress-text"><span id="daily-points">0</span> / 100 pts earned today</p>
+                        </div>
+                        <div class="bento-card badges-card">
+                            <h3>Milestone Badges</h3>
+                            <div class="badges-list" id="badges-list">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="quick-tasks">
+                        <h3>Recommended Tasks</h3>
+                        <div class="cards-grid minimal-tasks" id="dashboard-tasks">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tasks -->
+                <section id="tasks" class="page">
+                    <p class="page-subtitle">Complete eco-friendly actions to earn points. Submit proof to verify!</p>
+                    <div class="cards-grid" id="tasks-grid">
+                        <!-- Populated via script -->
+                    </div>
+                </section>
+
+                <!-- Quiz -->
+                <section id="quiz" class="page">
+                    <div class="quiz-container glow-card">
+                        <div id="quiz-intro">
+                            <h3>Ecosystem Knowledge Quiz</h3>
+                            <p>Test your knowledge and earn up to 50 points per day!</p>
+                            <button class="btn btn-primary" id="start-quiz-btn">Start Quiz</button>
+                        </div>
+                        <div id="quiz-area" style="display: none;">
+                            <div class="quiz-header">
+                                <h4 id="question-text">Question 1/5</h4>
+                            </div>
+                            <div class="options-grid" id="quiz-options">
+                                <!-- Options populated by JS -->
+                            </div>
+                            <div id="quiz-feedback" class="feedback-msg"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Rewards -->
+                <section id="rewards" class="page">
+                    <div class="balance-banner">
+                        <h3>Your Balance: <span class="highlight-text" id="rewards-balance">0 Points</span></h3>
+                    </div>
+                    <div class="cards-grid rewards-grid" id="rewards-grid">
+                        <!-- Populated via script -->
+                    </div>
+                </section>
+
+                <!-- History -->
+                <section id="history" class="page">
+                    <div class="timeline" id="history-timeline">
+                        <!-- Populated via script -->
+                    </div>
+                </section>
+
+                <!-- Leaderboard -->
+                <section id="leaderboard" class="page">
+                    <div class="leaderboard-table glow-card">
+                        <div class="table-header">
+                            <span>Rank</span>
+                            <span>Warrior</span>
+                            <span>Points</span>
+                        </div>
+                        <div class="table-body" id="leaderboard-list">
+                            <!-- Populated via script -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Calendar -->
+                <section id="calendar" class="page">
+                    <p class="page-subtitle">Key environmental dates and upcoming challenges</p>
+                    <div class="calendar-list" id="calendar-list">
+                        <!-- Populated via script -->
+                    </div>
+                </section>
+
+                <!-- Requests -->
+                <section id="requests" class="page">
+                    <div class="request-form glow-card">
+                        <h3>Suggest a Task</h3>
+                        <p>Know a great way to help the environment? Suggest a new task here!</p>
+                        <form id="task-request-form">
+                            <div class="form-group">
+                                <label for="req-title">Task Title</label>
+                                <input type="text" id="req-title" placeholder="e.g. Community Composting" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="req-desc">Description</label>
+                                <textarea id="req-desc" rows="4" placeholder="How does this help?" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Submit Suggestion</button>
+                        </form>
+                        <div id="request-success" class="success-msg" style="display: none;">Thank you! Your request
+                            will be
+                            reviewed.</div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for submitting proof -->
+    <div id="proof-modal" class="modal-overlay">
+        <div class="modal-content bento-card">
+            <div class="modal-header">
+                <h3 id="modal-title">Submit Proof</h3>
+                <button class="close-modal" id="close-modal"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <p>Please upload a photo of your completed task (<span id="modal-task-name"></span>).</p>
+                <div class="upload-area" id="upload-area">
+                    <i data-lucide="upload-cloud"></i>
+                    <p>Drag and drop or click to upload photo</p>
+                    <input type="file" id="proof-file" accept="image/*" style="display: none;">
+                </div>
+                <div id="upload-preview" class="upload-preview" style="display: none;">
+                    <img src="" alt="preview" id="preview-img">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancel-proof">Cancel</button>
+                <button class="btn btn-primary" id="submit-proof-btn" disabled>Submit & Earn Points</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script>
+// Initialize Lucide Icons
+lucide.createIcons();
+
+// Initial Data Structure
+const APP_STATE = {
+    totalPoints: parseInt(localStorage.getItem('greenify_points') || '250'),
+    dailyPoints: parseInt(localStorage.getItem('greenify_daily_points') || '0'),
+    lastActiveDate: localStorage.getItem('greenify_last_date') || new Date().toDateString(),
+    history: JSON.parse(localStorage.getItem('greenify_history') || '[]'),
+};
+
+const DAILY_LIMIT = 100;
+
+// Replaced local images with external unsplash URLs to ensure it works globally in one single file!
+const TASKS = [
+    { id: 't1', title: 'Plant a Tree', description: 'Plant a sapling in your local area to help combat deforestation.', points: 50, image: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=500&q=80' },
+    { id: 't2', title: 'Beach/Park Cleanup', description: 'Collect at least a full bag of recyclable trash from a natural space.', points: 40, image: 'https://images.unsplash.com/photo-1618477461853-cf6ed80fbea5?w=500&q=80' },
+    { id: 't3', title: 'Vegan Meal Day', description: 'Eat plant-based meals for an entire day to reduce carbon footprint.', points: 30, image: null },
+    { id: 't4', title: 'Bike to Work/School', description: 'Skip the car and commute via bicycle or foot today.', points: 20, image: null },
+];
+
+const REWARDS = [
+    { id: 'r1', title: 'Eco-Hero Badge Profile', cost: 100 },
+    { id: 'r2', title: 'Reusable Water Bottle (Coupon)', cost: 500 },
+    { id: 'r3', title: 'Tree Planting Certificate', cost: 1000 },
+    { id: 'r4', title: '$10 Donation to WWF', cost: 2000 }
+];
+
+const QUIZ_QUESTIONS = [
+    { q: "What percentage of the Earth's surface is covered by water?", options: ["50%", "65%", "71%", "85%"], ans: 2 },
+    { q: "Which of the following is an inexhaustible energy resource?", options: ["Coal", "Sunlight", "Natural Gas", "Uranium"], ans: 1 },
+    { q: "The ozone layer protects us from?", options: ["Infrared rays", "Ultraviolet rays", "Radio waves", "Microwaves"], ans: 1 },
+];
+
+let currentQuizIndex = 0;
+
+// On Load Initialization
+document.addEventListener('DOMContentLoaded', () => {
+    checkDailyReset();
+    updateUIStats();
+    renderTasks();
+    renderRewards();
+    renderHistory();
+    renderCalendar();
+    renderLeaderboard();
+    renderBadges();
+
+    // Navigation
+    document.querySelectorAll('.nav-links li').forEach(link => {
+        link.addEventListener('click', (e) => {
+            document.querySelectorAll('.nav-links li').forEach(l => l.classList.remove('active'));
+            e.currentTarget.classList.add('active');
+            const target = e.currentTarget.getAttribute('data-target');
+
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(target).classList.add('active');
+            document.querySelector('.topbar h2').innerText = e.currentTarget.innerText.trim();
+        });
+    });
+
+    // Modal handlers
+    document.getElementById('close-modal').onclick = closeModal;
+    document.getElementById('cancel-proof').onclick = closeModal;
+    document.getElementById('upload-area').onclick = () => document.getElementById('proof-file').click();
+    document.getElementById('proof-file').onchange = handleFileUpload;
+    document.getElementById('submit-proof-btn').onclick = submitProof;
+
+    // Quiz Handlers
+    document.getElementById('start-quiz-btn').onclick = startQuiz;
+
+    // Form Handlers
+    document.getElementById('task-request-form').onsubmit = handleRequestSubmit;
+});
+
+// Logic Methods
+function checkDailyReset() {
+    const today = new Date().toDateString();
+    if (APP_STATE.lastActiveDate !== today) {
+        APP_STATE.dailyPoints = 0;
+        APP_STATE.lastActiveDate = today;
+        saveState();
+    }
+}
+
+function saveState() {
+    localStorage.setItem('greenify_points', APP_STATE.totalPoints);
+    localStorage.setItem('greenify_daily_points', APP_STATE.dailyPoints);
+    localStorage.setItem('greenify_last_date', APP_STATE.lastActiveDate);
+    localStorage.setItem('greenify_history', JSON.stringify(APP_STATE.history));
+    updateUIStats();
+}
+
+function updateUIStats() {
+    document.getElementById('total-points').innerText = APP_STATE.totalPoints;
+    document.getElementById('rewards-balance').innerText = `${APP_STATE.totalPoints} Points`;
+    document.getElementById('daily-points').innerText = APP_STATE.dailyPoints;
+
+    const percentage = Math.min((APP_STATE.dailyPoints / DAILY_LIMIT) * 100, 100);
+    document.getElementById('daily-progress').style.width = `${percentage}%`;
+
+    // Calculate Level (1 level per 100 pts)
+    document.getElementById('user-level').innerText = Math.floor(APP_STATE.totalPoints / 100) + 1;
+}
+
+function addPoints(amount, reason) {
+    if (APP_STATE.dailyPoints >= DAILY_LIMIT) {
+        showToast('Daily point limit reached (100 pts). Great job today!', 'warning');
+        return false;
+    }
+
+    const availableToAdd = Math.min(amount, DAILY_LIMIT - APP_STATE.dailyPoints);
+
+    APP_STATE.totalPoints += availableToAdd;
+    APP_STATE.dailyPoints += availableToAdd;
+
+    addHistory(reason, availableToAdd);
+    saveState();
+
+    showToast(`Earned ${availableToAdd} points for: ${reason}`);
+    if (availableToAdd < amount) {
+        showToast(`Reached daily limit. Only ${availableToAdd} points were awarded.`, 'warning');
+    }
+    return true;
+}
+
+function addHistory(title, change) {
+    APP_STATE.history.unshift({
+        title,
+        change,
+        date: new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString()
+    });
+    if (APP_STATE.history.length > 20) APP_STATE.history.pop();
+    renderHistory();
+}
+
+// Render UI Components
+function renderTasks() {
+    const grid = document.getElementById('tasks-grid');
+    grid.innerHTML = '';
+
+    TASKS.forEach(t => {
+        const card = document.createElement('div');
+        card.className = 'task-card';
+
+        let imgHTML = '';
+        if (t.image) {
+            imgHTML = `<div class="task-img-wrapper"><img src="${t.image}" alt="${t.title}" onerror="this.src='https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=500&q=80'"></div>`;
+        } else {
+            imgHTML = `<div class="task-img-wrapper" style="background:var(--surface-2); display:flex; align-items:center; justify-content:center; color:var(--text-secondary)"><i data-lucide="leaf" style="width:48px;height:48px;"></i></div>`;
+        }
+
+        card.innerHTML = `
+      ${imgHTML}
+      <div class="task-content">
+        <div class="task-header">
+           <h4 style="margin:0">${t.title}</h4>
+           <div class="task-points">+${t.points} pts</div>
+        </div>
+        <p style="font-size:0.9rem">${t.description}</p>
+        <button class="btn btn-primary" onclick="openProofModal('${t.id}')">Submit Proof</button>
+      </div>
+    `;
+        grid.appendChild(card);
+    });
+
+    lucide.createIcons();
+}
+
+function renderRewards() {
+    const grid = document.getElementById('rewards-grid');
+    grid.innerHTML = '';
+
+    REWARDS.forEach(r => {
+        const card = document.createElement('div');
+        card.className = 'task-card';
+        const canAfford = APP_STATE.totalPoints >= r.cost;
+
+        card.innerHTML = `
+      <div class="task-content" style="text-align:center; padding: 2rem 1rem;">
+        <i data-lucide="gift" style="width:40px;height:40px; margin:0 auto 1rem; color:var(--accent-color);"></i>
+        <h4>${r.title}</h4>
+        <p style="color:var(--text-secondary); margin-bottom:1.5rem; font-weight:bold;">${r.cost} Points</p>
+        <button class="btn btn-primary" style="width:100%" ${canAfford ? '' : 'disabled'} onclick="redeemReward('${r.id}')">
+          ${canAfford ? 'Redeem' : 'Not enough points'}
+        </button>
+      </div>
+    `;
+        grid.appendChild(card);
+    });
+    lucide.createIcons();
+}
+
+function renderHistory() {
+    const container = document.getElementById('history-timeline');
+    container.innerHTML = '';
+
+    if (APP_STATE.history.length === 0) {
+        container.innerHTML = '<p>No activities yet. Start completing tasks!</p>';
+        return;
+    }
+
+    APP_STATE.history.forEach(item => {
+        const el = document.createElement('div');
+        el.className = 'timeline-item';
+        el.innerHTML = `
+      <p class="t-date">${item.date}</p>
+      <h4 class="t-title">${item.title}</h4>
+      <div class="t-points">${item.change > 0 ? '+' : ''}${item.change} pts</div>
+    `;
+        container.appendChild(el);
+    });
+}
+
+function renderLeaderboard() {
+    const list = document.getElementById('leaderboard-list');
+    // Mock data combined with current user
+    const users = [
+        { name: "EcoMaster", pts: 4200 },
+        { name: "GreenThumb99", pts: 3850 },
+        { name: "PlanetSaver", pts: 2100 },
+        { name: "Eco Warrior (You)", pts: APP_STATE.totalPoints },
+        { name: "OceanLover", pts: 150 },
+    ].sort((a, b) => b.pts - a.pts);
+
+    list.innerHTML = users.map((u, i) => `
+    <div class="table-row">
+       <span class="rank-${i + 1}">${i + 1}</span>
+       <span>${u.name}</span>
+       <span style="font-weight:bold">${u.pts}</span>
+    </div>
+  `).join('');
+}
+
+function renderCalendar() {
+    const cal = document.getElementById('calendar-list');
+    const dates = [
+        { date: "Apr 22", event: "Earth Day - Double Points on all actions!" },
+        { date: "Jun 05", event: "World Environment Day Challenge" },
+        { date: "Sep 18", event: "World Cleanup Day - Community Event" },
+    ];
+
+    cal.innerHTML = dates.map(d => `
+    <div class="calendar-item">
+      <div class="cal-date">${d.date}</div>
+      <div>
+         <h4 style="margin:0">${d.event}</h4>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderBadges() {
+    const container = document.getElementById('badges-list');
+    const level = Math.floor(APP_STATE.totalPoints / 100) + 1;
+
+    let html = `
+    <div class="badge">
+       <div class="badge-icon"><i data-lucide="leaf"></i></div>
+       <span>Newcomer</span>
+    </div>
+  `;
+
+    if (APP_STATE.totalPoints >= 100) {
+        html += `
+      <div class="badge">
+         <div class="badge-icon"><i data-lucide="award"></i></div>
+         <span>Level ${level}</span>
+      </div>
+    `;
+    }
+    if (APP_STATE.history.some(h => h.title.includes('Plant'))) {
+        html += `
+      <div class="badge">
+         <div class="badge-icon"><i data-lucide="tree-pine"></i></div>
+         <span>Tree Planter</span>
+      </div>
+    `;
+    }
+    container.innerHTML = html;
+    lucide.createIcons();
+}
+
+// Actions
+function redeemReward(id) {
+    const rew = REWARDS.find(r => r.id === id);
+    if (APP_STATE.totalPoints >= rew.cost) {
+        APP_STATE.totalPoints -= rew.cost;
+        addHistory(`Redeemed ${rew.title}`, -rew.cost);
+        saveState();
+        renderRewards();
+        showToast(`Successfully redeemed ${rew.title}!`);
+    }
+}
+
+let activeTaskId = null;
+
+function openProofModal(taskId) {
+    activeTaskId = taskId;
+    const t = TASKS.find(x => x.id === taskId);
+    document.getElementById('modal-title').innerText = `Submit Proof: ${t.title}`;
+    document.getElementById('modal-task-name').innerText = t.title;
+    document.getElementById('preview-img').src = '';
+    document.getElementById('upload-preview').style.display = 'none';
+    document.getElementById('submit-proof-btn').disabled = true;
+    document.getElementById('proof-modal').classList.add('active');
+}
+
+function closeModal() {
+    document.getElementById('proof-modal').classList.remove('active');
+    activeTaskId = null;
+}
+
+function handleFileUpload(e) {
+    const file = e.target.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function (evt) {
+            document.getElementById('preview-img').src = evt.target.result;
+            document.getElementById('upload-preview').style.display = 'block';
+            document.getElementById('submit-proof-btn').disabled = false;
+        };
+        reader.readAsDataURL(file);
+    }
+}
+
+function submitProof() {
+    const btn = document.getElementById('submit-proof-btn');
+    btn.innerHTML = 'Submitting...';
+
+    setTimeout(() => {
+        const t = TASKS.find(x => x.id === activeTaskId);
+        const success = addPoints(t.points, t.title);
+        if (success || APP_STATE.dailyPoints >= DAILY_LIMIT) {
+            closeModal();
+            renderBadges();
+            renderLeaderboard();
+        }
+        btn.innerHTML = 'Submit & Earn Points';
+    }, 1000);
+}
+
+// Quiz Logic
+function startQuiz() {
+    document.getElementById('quiz-intro').style.display = 'none';
+    document.getElementById('quiz-area').style.display = 'block';
+    currentQuizIndex = 0;
+    loadQuestion();
+}
+
+function loadQuestion() {
+    const q = QUIZ_QUESTIONS[currentQuizIndex];
+    document.getElementById('question-text').innerText = `Q${currentQuizIndex + 1}/3: ${q.q}`;
+    const optionsDiv = document.getElementById('quiz-options');
+    optionsDiv.innerHTML = '';
+    document.getElementById('quiz-feedback').innerHTML = '';
+
+    q.options.forEach((opt, idx) => {
+        const btn = document.createElement('div');
+        btn.className = 'option-btn';
+        btn.innerText = opt;
+        btn.onclick = () => selectOption(btn, idx, q.ans);
+        optionsDiv.appendChild(btn);
+    });
+}
+
+function selectOption(btn, selectedIdx, correctIdx) {
+    const options = document.querySelectorAll('.option-btn');
+    options.forEach(o => o.style.pointerEvents = 'none'); // disable all
+
+    if (selectedIdx === correctIdx) {
+        btn.classList.add('correct');
+        document.getElementById('quiz-feedback').innerHTML = '<span style="color:var(--accent-color)">Correct! +15 Points</span>';
+        addPoints(15, 'Quiz Correct Answer');
+    } else {
+        btn.classList.add('wrong');
+        options[correctIdx].classList.add('correct');
+        document.getElementById('quiz-feedback').innerHTML = '<span style="color:#f85149">Incorrect!</span>';
+    }
+
+    setTimeout(() => {
+        currentQuizIndex++;
+        if (currentQuizIndex < QUIZ_QUESTIONS.length) {
+            loadQuestion();
+        } else {
+            document.getElementById('quiz-area').innerHTML = `<h4>Quiz Complete!</h4><p>You have finished the ecosystem quiz for today.</p>`;
+            renderLeaderboard();
+        }
+    }, 1500);
+}
+
+// Request Form
+function handleRequestSubmit(e) {
+    e.preventDefault();
+    const form = e.target;
+    const btn = form.querySelector('button');
+    btn.innerText = 'Submitting...';
+
+    setTimeout(() => {
+        form.style.display = 'none';
+        document.getElementById('request-success').style.display = 'block';
+    }, 800);
+}
+
+// Toast System
+function showToast(message, type = 'success') {
+    const container = document.getElementById('toast-container');
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    if (type === 'warning') toast.style.borderLeftColor = '#f1c40f';
+    toast.innerText = message;
+
+    container.appendChild(toast);
+    setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+    }, 3000);
+}
+    </script>
+</body>
+</html>
